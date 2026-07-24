@@ -1,4 +1,4 @@
-import { MenuItem, CateringPackage, BlogPost, Review, FaqItem, StoreAnnouncement, VideoItem } from '../types';
+import { MenuItem, CateringPackage, BlogPost, Review, FaqItem, StoreAnnouncement } from '../types';
 
 export const INITIAL_MENU_ITEMS: MenuItem[] = [
   // Continental Rolls (The Famous Perth Conti Roll)
@@ -396,50 +396,3 @@ export const STORE_DETAILS = {
   instagram: "https://instagram.com/joeyzazas_perth",
   facebook: "https://facebook.com/joeyzazas_perth"
 };
-
-export const FEATURED_VIDEOS: VideoItem[] = [
-  {
-    id: 'vid-1',
-    title: "Inside 45 St Georges Tce: Assembling The Godfather Conti Roll",
-    description: "Watch Joey Zaza thinly slice 24-month aged Prosciutto di Parma, sopressa, and layering house-made Sicilian olive tapenade on fresh crusty Italian rolls baked daily in Perth.",
-    duration: "1:45",
-    category: 'behind-the-scenes',
-    featured: true,
-    views: "18.4K",
-    posterImage: "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&q=80&w=1000",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-  },
-  {
-    id: 'vid-2',
-    title: "Nonna Zaza's 8-Hour Slow Cooked San Marzano Sugo",
-    description: "Discover the secret behind Nonna's iconic meatball recipe. Pork and beef braised for 8 full hours with crushed Italian plum tomatoes, fresh basil, and bay leaves.",
-    duration: "2:10",
-    category: 'recipe-craft',
-    featured: true,
-    views: "24.1K",
-    posterImage: "https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&q=80&w=1000",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"
-  },
-  {
-    id: 'vid-3',
-    title: "Perth CBD Morning Coffee & Fresh Ricotta Cannoli Rush",
-    description: "From 6:00 AM onwards, watch our barista team pour single-origin WA roasted espresso while filling crispy cannoli shells with sweet cinnamon ricotta.",
-    duration: "1:15",
-    category: 'perth-vibe',
-    featured: false,
-    views: "12.8K",
-    posterImage: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=1000",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
-  },
-  {
-    id: 'vid-4',
-    title: "Corporate Catering Platter Rush: 200 Conti Rolls in 30 Mins",
-    description: "Take a peek at our high-speed catering station as we package insulated Conti Roll platters and fresh fruit boxes for St Georges Terrace executive lunches.",
-    duration: "2:30",
-    category: 'catering',
-    featured: false,
-    views: "31.5K",
-    posterImage: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=1000",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
-  }
-];

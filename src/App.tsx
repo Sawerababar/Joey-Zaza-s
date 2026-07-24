@@ -4,7 +4,7 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { MenuSection } from './components/MenuSection';
-import { VideoSection } from './components/VideoSection';
+
 import { CateringWizard } from './components/CateringWizard';
 import { AboutSection } from './components/AboutSection';
 import { LocationsSection } from './components/LocationsSection';
@@ -111,7 +111,6 @@ function MainAppContent() {
               externalSearch={searchQuery}
             />
 
-            <VideoSection />
             <AboutSection />
             <CateringWizard />
             <ReviewsSection reviews={reviews} onAddReview={handleAddReview} />
@@ -135,7 +134,6 @@ function MainAppContent() {
           />
         )}
 
-        {activeTab === 'videos' && <VideoSection />}
 
         {activeTab === 'catering' && <CateringWizard />}
 

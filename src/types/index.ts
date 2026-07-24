@@ -115,14 +115,3 @@ export interface StoreAnnouncement {
   type: 'info' | 'special' | 'event';
 }
 
-export interface VideoItem {
-  id: string;
-  title: string;
-  description: string;
-  duration: string;
-  category: 'behind-the-scenes' | 'recipe-craft' | 'catering' | 'perth-vibe';
-  videoUrl: string;
-  posterImage: string;
-  views?: string;
-  featured?: boolean;
-}

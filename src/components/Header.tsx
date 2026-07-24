@@ -40,7 +40,6 @@ export const Header: React.FC<HeaderProps> = ({
   const navLinks = [
     { id: 'home', label: 'Home' },
     { id: 'menu', label: 'Menu & Order' },
-    { id: 'videos', label: 'Videos & TV' },
     { id: 'catering', label: 'Catering & Events' },
     { id: 'about', label: 'Our Story' },
     { id: 'locations', label: 'Location & Hours' },
@@ -52,15 +51,6 @@ export const Header: React.FC<HeaderProps> = ({
   const handleNavClick = (id: string) => {
     setActiveTab(id);
     setMobileMenuOpen(false);
-    
-    // If videos tab clicked from home or elsewhere, scroll to videos section or switch tab
-    if (id === 'videos' && activeTab === 'home') {
-      const el = document.getElementById('videos');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

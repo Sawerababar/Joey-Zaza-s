@@ -105,14 +105,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking, onOpe
                   <span>&rsaquo;</span> Order Conti Roll Pickup
                 </button>
               </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('videos')}
-                  className="hover:text-amber-400 transition-colors flex items-center gap-1.5 cursor-pointer"
-                >
-                  <span>&rsaquo;</span> Kitchen Videos & TV
-                </button>
-              </li>
+
               <li>
                 <button
                   onClick={() => onNavigate('catering')}
