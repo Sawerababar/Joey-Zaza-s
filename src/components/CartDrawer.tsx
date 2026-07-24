@@ -142,7 +142,7 @@ export const CartDrawer: React.FC = () => {
             <form onSubmit={handleProcessCheckout} className="space-y-4 text-xs">
               <div className="bg-amber-100/60 dark:bg-neutral-900 p-3 rounded-xl border border-amber-300 dark:border-stone-800 text-stone-800 dark:text-stone-200 flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
-                <span>Square Encrypted Checkout • Fast Pickup</span>
+                <span>Square Encrypted Checkout  Fast Pickup</span>
               </div>
 
               <div className="space-y-1">

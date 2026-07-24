@@ -62,7 +62,7 @@ export const GiftCardsSection: React.FC = () => {
                       JOEY ZAZA'S
                     </span>
                     <span className="text-[9px] uppercase tracking-widest text-amber-300 font-bold">
-                      Italian Sandwich Bar • Perth
+                      Italian Sandwich Bar  Perth
                     </span>
                   </div>
                 </div>

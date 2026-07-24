@@ -83,13 +83,13 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
       />
 
       {/* Main Menu Grid Container */}
-      <section id="menu" className="py-12 sm:py-20 bg-[#FAF7F2]">
+      <section id="menu" className="py-12 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-xs font-black uppercase tracking-widest text-neutral-950 bg-[#FBD914] px-3.5 py-1 rounded-full border border-neutral-950 shadow-xs">
-              45 ST GEORGES TCE • PERTH CBD
+              45 ST GEORGES TCE  PERTH CBD
             </span>
             <h2 className="font-serif font-black text-3xl sm:text-5xl text-neutral-950 mt-3 tracking-tight">
               {activeCategory === 'all' ? 'Popular Orders & Menu' : categories.find(c => c.id === activeCategory)?.label || 'Menu Selection'}
@@ -141,8 +141,8 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                 onClick={() => handleCategoryChange(cat.id)}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer ${
                   activeCategory === cat.id
-                    ? 'bg-[#FBD914] text-neutral-950 shadow-md border border-neutral-950'
-                    : 'bg-white text-stone-800 hover:bg-amber-100 border border-stone-200'
+                    ? 'bg-[#FBD914] text-neutral-900 shadow-md'
+                    : 'bg-white text-neutral-500 hover:text-neutral-900 hover:bg-gray-50'
                 }`}
               >
                 {cat.label}
@@ -176,7 +176,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ delay: index * 0.04, duration: 0.3 }}
                     whileHover={{ y: -5 }}
-                    className="group bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                    className="group bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-[0_12px_40px_rgb(0,0,0,0.12)] transition-all duration-300 overflow-hidden flex flex-col justify-between"
                   >
                     <div>
                       {/* Image Container */}
@@ -226,16 +226,24 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                       <div className="p-5">
                         <h3
                           onClick={() => onSelectItem(item)}
-                          className="font-serif font-black text-xl text-neutral-950 group-hover:text-[#8B0000] transition-colors cursor-pointer"
+                          className="font-serif font-black text-xl text-neutral-900 group-hover:text-amber-500 transition-colors cursor-pointer"
                         >
                           {item.name}
                         </h3>
+                        {/* 5 Stars Rating Inspired by Screenshot */}
+                        <div className="flex gap-0.5 mt-2">
+                          {[...Array(5)].map((_, i) => (
+                            <svg key={i} className="w-4 h-4 text-[#FBD914] fill-current" viewBox="0 0 24 24">
+                              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                            </svg>
+                          ))}
+                        </div>
                         {item.italianName && (
-                          <p className="text-xs font-serif italic text-amber-800 mt-0.5">
+                          <p className="text-xs font-serif italic text-neutral-500 mt-1">
                             {item.italianName}
                           </p>
                         )}
-                        <p className="text-xs text-stone-600 mt-2 line-clamp-3 leading-relaxed">
+                        <p className="text-xs text-neutral-500 mt-3 line-clamp-3 leading-relaxed">
                           {item.description}
                         </p>
                       </div>
@@ -255,10 +263,10 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                         whileTap={{ scale: 0.95 }}
                         onClick={() => addToCart(item, 1)}
                         type="button"
-                        className="py-2.5 px-4 bg-[#FBD914] hover:bg-[#fce14b] text-neutral-950 font-black text-xs rounded-xl transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer border border-neutral-950"
+                        className="py-2.5 px-4 bg-[#FBD914] hover:bg-[#ffe33d] text-neutral-900 font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-[0px_4px_10px_-2px_rgba(251,217,20,0.4)] flex items-center gap-1.5 cursor-pointer"
                       >
-                        <Plus className="w-4 h-4 text-neutral-950" />
-                        <span>Quick Add</span>
+                        <Plus className="w-4 h-4 text-neutral-900" />
+                        <span>Add</span>
                       </motion.button>
                     </div>
                   </motion.div>

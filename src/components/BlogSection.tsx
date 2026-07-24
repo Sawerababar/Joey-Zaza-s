@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Clock, User, Tag, ArrowRight, X, Share2, BookOpen } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import { BlogPost } from '../types';
 
 interface BlogSectionProps {
@@ -28,8 +29,12 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ posts }) => {
 
         {/* Posts Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {posts.map((post) => (
-            <div
+          {posts.map((post, index) => (
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: index * 0.15 }}
               key={post.id}
               onClick={() => setSelectedPost(post)}
               className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group flex flex-col justify-between"
@@ -49,7 +54,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ posts }) => {
                 <div className="p-6 space-y-3">
                   <div className="flex items-center gap-4 text-[11px] text-stone-500 font-bold">
                     <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {post.readTime}</span>
-                    <span>•</span>
+                    <span></span>
                     <span>{post.publishedDate}</span>
                   </div>
 
@@ -67,86 +72,119 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ posts }) => {
                 <span>Read Full Story</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
         {/* Modal Post Reader */}
-        {selectedPost && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-            <div className="relative w-full max-w-3xl bg-[#FAF7F2] dark:bg-[#161412] text-stone-900 dark:text-stone-100 rounded-3xl shadow-2xl border border-stone-300 dark:border-stone-800 overflow-hidden my-8 max-h-[85vh] flex flex-col">
-              
-              <div className="relative h-64 sm:h-80 w-full shrink-0">
-                <img
-                  src={selectedPost.image}
-                  alt={selectedPost.title}
-                  className="w-full h-full object-cover"
-                />
-                <button
-                  onClick={() => setSelectedPost(null)}
-                  className="absolute top-4 right-4 p-2 rounded-full bg-black/60 text-white hover:bg-black/80 transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7F2] dark:from-[#161412] via-transparent to-black/30" />
-                <div className="absolute bottom-4 left-6 right-6">
-                  <span className="text-[10px] uppercase font-bold text-[#8B0000] dark:text-amber-400 bg-amber-200/80 dark:bg-neutral-900/80 px-2.5 py-0.5 rounded">
-                    {selectedPost.category}
-                  </span>
-                  <h3 className="font-serif font-bold text-2xl sm:text-3xl text-stone-900 dark:text-amber-50 mt-1">
-                    {selectedPost.title}
-                  </h3>
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+        <AnimatePresence>
+          {selectedPost && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+            >
+              <motion.div
+                initial={{ scale: 0.9, opacity: 0, y: 20 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.95, opacity: 0, y: 10 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+                className="relative w-full max-w-3xl bg-[#FAF7F2] dark:bg-[#161412] text-stone-900 dark:text-stone-100 rounded-3xl shadow-2xl border border-stone-300 dark:border-stone-800 overflow-hidden my-8 max-h-[85vh] flex flex-col"
+              >
                 
-                <div className="flex items-center gap-3 pb-4 border-b border-stone-200 dark:border-stone-800 text-xs text-stone-500">
+                <div className="relative h-64 sm:h-80 w-full shrink-0">
                   <img
-                    src={selectedPost.authorImage}
-                    alt={selectedPost.author}
-                    className="w-10 h-10 rounded-full object-cover"
+                    src={selectedPost.image}
+                    alt={selectedPost.title}
+                    className="w-full h-full object-cover"
                   />
-                  <div>
-                    <strong className="text-stone-900 dark:text-amber-100 block">{selectedPost.author}</strong>
-                    <span>{selectedPost.authorRole} • {selectedPost.publishedDate}</span>
-                  </div>
-                </div>
-
-                <div className="whitespace-pre-line leading-relaxed space-y-4 font-sans text-stone-800 dark:text-stone-200">
-                  {selectedPost.content}
-                </div>
-
-                <div className="pt-4 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between text-xs">
-                  <div className="flex flex-wrap gap-1.5">
-                    {selectedPost.tags.map((t) => (
-                      <span key={t} className="bg-stone-200 dark:bg-neutral-800 px-2.5 py-1 rounded-full text-[10px] font-bold">
-                        #{t}
-                      </span>
-                    ))}
-                  </div>
-
+                  <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-black/30" />
                   <button
-                    onClick={() => {
-                      if (navigator.share) {
-                        navigator.share({
-                          title: selectedPost.title,
-                          url: window.location.href
-                        });
-                      }
-                    }}
-                    className="flex items-center gap-1.5 text-[#8B0000] dark:text-amber-400 font-bold"
+                    onClick={() => setSelectedPost(null)}
+                    className="absolute top-4 right-4 p-2 rounded-full bg-black/60 text-white hover:bg-black/80 transition-colors z-10 cursor-pointer"
                   >
-                    <Share2 className="w-4 h-4" />
-                    <span>Share Article</span>
+                    <X className="w-5 h-5" />
                   </button>
+                  <motion.div
+                    initial={{ y: 20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.2, duration: 0.5 }}
+                    className="absolute bottom-4 left-6 right-6"
+                  >
+                    <span className="text-[10px] uppercase font-bold text-[#8B0000] dark:text-amber-400 bg-amber-200/80 dark:bg-neutral-900/80 px-2.5 py-0.5 rounded">
+                      {selectedPost.category}
+                    </span>
+                    <h3 className="font-serif font-bold text-2xl sm:text-3xl text-stone-900 dark:text-amber-50 mt-1">
+                      {selectedPost.title}
+                    </h3>
+                  </motion.div>
                 </div>
 
-              </div>
+                <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+                  
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.3 }}
+                    className="flex items-center gap-3 pb-4 border-b border-stone-200 dark:border-stone-800 text-xs text-stone-500"
+                  >
+                    <img
+                      src={selectedPost.authorImage}
+                      alt={selectedPost.author}
+                      className="w-10 h-10 rounded-full object-cover"
+                    />
+                    <div>
+                      <strong className="text-stone-900 block">{selectedPost.author}</strong>
+                      <span>{selectedPost.authorRole}  {selectedPost.publishedDate}</span>
+                    </div>
+                  </motion.div>
 
-            </div>
-          </div>
-        )}
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.4 }}
+                    className="whitespace-pre-line leading-relaxed space-y-4 font-sans text-stone-800 dark:text-stone-200"
+                  >
+                    {selectedPost.content}
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.5 }}
+                    className="pt-4 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between text-xs"
+                  >
+                    <div className="flex flex-wrap gap-1.5">
+                      {selectedPost.tags.map((t) => (
+                        <span key={t} className="bg-stone-200 dark:bg-neutral-800 px-2.5 py-1 rounded-full text-[10px] font-bold">
+                          #{t}
+                        </span>
+                      ))}
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        if (navigator.share) {
+                          navigator.share({
+                            title: selectedPost.title,
+                            url: window.location.href
+                          });
+                        }
+                      }}
+                      className="flex items-center gap-1.5 text-[#8B0000] dark:text-amber-400 font-bold"
+                    >
+                      <Share2 className="w-4 h-4" />
+                      <span>Share Article</span>
+                    </button>
+                  </motion.div>
+
+                </div>
+
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
       </div>
     </section>

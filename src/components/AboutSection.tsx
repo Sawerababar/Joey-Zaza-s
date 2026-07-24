@@ -5,7 +5,7 @@ import { SafeImage } from './SafeImage';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="py-16 sm:py-24 bg-[#FAF7F2] text-stone-900 font-sans">
+    <section id="about" className="py-16 sm:py-24 bg-white text-neutral-900 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           
@@ -17,7 +17,10 @@ export const AboutSection: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="relative"
           >
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-amber-400 aspect-[4/3] bg-black">
+            {/* Offset Yellow Shape */}
+            <div className="absolute -top-8 -left-8 w-64 h-64 bg-[#FBD914] rounded-tl-3xl rounded-br-[100px] -z-10" />
+
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-white aspect-[4/3]">
               <SafeImage
                 src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1000"
                 alt="Joey Zaza's Italian Kitchen Perth CBD"
@@ -38,11 +41,11 @@ export const AboutSection: React.FC = () => {
             {/* Overlapping Floating Badge */}
             <motion.div
               whileHover={{ scale: 1.05 }}
-              className="hidden sm:block absolute -bottom-6 -right-6 w-64 p-4 rounded-2xl bg-amber-400 text-neutral-950 shadow-2xl border-2 border-neutral-900"
+              className="hidden sm:block absolute -bottom-6 -right-6 w-64 p-4 rounded-2xl bg-white text-neutral-900 shadow-[0_10px_40px_rgb(0,0,0,0.12)] border border-gray-100"
             >
-              <div className="flex items-center gap-2 mb-1">
-                <Award className="w-5 h-5 text-neutral-950" />
-                <span className="font-serif font-black text-sm">100% WA & Italian Meats</span>
+              <div className="flex items-center gap-2 mb-1 text-amber-500">
+                <Award className="w-5 h-5 fill-amber-500" />
+                <span className="font-serif font-black text-sm text-neutral-900">100% WA & Italian Meats</span>
               </div>
               <p className="text-xs font-bold leading-relaxed">
                 We cure, slice, and pair 24-month Prosciutto di Parma with daily baked Perth crusty rolls.
@@ -58,12 +61,12 @@ export const AboutSection: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="space-y-6"
           >
-            <span className="text-xs font-black uppercase tracking-widest text-neutral-950 bg-amber-400 px-3.5 py-1 rounded-full border border-neutral-900 shadow-xs">
+            <span className="text-xs font-black uppercase tracking-widest text-neutral-900 bg-amber-400 px-3.5 py-1 rounded-full shadow-xs">
               NONNA'S PASSION & PERTH CBD VIBES
             </span>
             
-            <h2 className="font-serif font-black text-3xl sm:text-5xl text-stone-900 tracking-tight leading-tight">
-              A Legacy Born in Sicily, Perfected at 45 St Georges Tce.
+            <h2 className="font-serif font-black text-4xl sm:text-5xl text-neutral-900 tracking-tight leading-tight">
+              A Legacy Born in <span className="text-amber-500">Sicily</span>, Perfected at 45 St Georges Tce.
             </h2>
 
             <p className="text-sm sm:text-base text-stone-700 leading-relaxed font-medium">
@@ -92,8 +95,8 @@ export const AboutSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-stone-200 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-amber-400 text-neutral-950 flex items-center justify-center font-serif font-black text-xl border-2 border-neutral-900 shadow">
+            <div className="pt-4 border-t border-gray-100 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-[#FBD914] text-neutral-900 flex items-center justify-center font-serif font-black text-xl shadow">
                 JZ
               </div>
               <div>

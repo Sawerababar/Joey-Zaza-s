@@ -23,14 +23,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking, onOpe
   };
 
   return (
-    <footer className="bg-[#12100E] text-stone-300 font-sans pt-16 pb-12 border-t-4 border-amber-400">
+    <footer className="bg-white text-neutral-600 font-sans pt-16 pb-12 border-t-4 border-[#FBD914]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-neutral-800">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-100">
           
           {/* Col 1: Branding & Heritage */}
           <div className="space-y-4">
-            <Logo size="md" variant="yellow-bg" />
-            <p className="text-xs text-stone-400 leading-relaxed pt-2">
+            <Logo size="md" variant="default" />
+            <p className="text-xs text-neutral-500 leading-relaxed pt-2">
               Perth CBD's legendary Italian sandwich bar at 45 St Georges Tce. Handcrafted continental rolls, Nonna's authentic 8-hour braised meats, specialty WA roasted coffee, and executive corporate catering.
             </p>
             <div className="flex items-center gap-3 pt-2">
@@ -48,14 +48,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking, onOpe
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                className="w-9 h-9 rounded-full bg-amber-400 text-neutral-950 font-bold flex items-center justify-center hover:bg-yellow-300 transition-colors shadow-xs"
+                className="w-9 h-9 rounded-full bg-[#FBD914] text-neutral-900 font-bold flex items-center justify-center hover:bg-[#ffe33d] transition-colors shadow-xs"
               >
                 <Facebook className="w-4 h-4" />
               </a>
               <button
                 onClick={onOpenCms}
                 title="Admin Staff Portal"
-                className="text-xs text-stone-500 hover:text-amber-400 underline ml-2 cursor-pointer"
+                className="text-xs text-neutral-400 hover:text-amber-500 underline ml-2 cursor-pointer"
               >
                 Staff Portal
               </button>
@@ -64,27 +64,27 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking, onOpe
 
           {/* Col 2: Location & Opening Hours */}
           <div className="space-y-4">
-            <h4 className="font-serif font-black text-lg text-amber-100 tracking-wide flex items-center gap-2">
-              <Clock className="w-4 h-4 text-amber-400" />
+            <h4 className="font-serif font-black text-lg text-neutral-900 tracking-wide flex items-center gap-2">
+              <Clock className="w-4 h-4 text-amber-500" />
               <span>Hours & Location</span>
             </h4>
-            <div className="space-y-2 text-xs text-stone-300">
+            <div className="space-y-2 text-xs text-neutral-600">
               <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                 <a
                   href={STORE_DETAILS.googleMapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-amber-400 transition-colors"
+                  className="hover:text-amber-500 transition-colors"
                 >
                   Ground Level, 45 St Georges Tce<br />Perth WA 6000, Australia
                 </a>
               </div>
-              <div className="pt-2 border-t border-neutral-800 space-y-1.5 text-xs">
+              <div className="pt-2 border-t border-gray-100 space-y-2 text-xs">
                 {STORE_DETAILS.hours.map((h, i) => (
-                  <div key={i} className="flex justify-between">
-                    <span className="text-stone-400">{h.days}:</span>
-                    <span className="font-bold text-amber-300">{h.hours}</span>
+                  <div key={i} className="grid grid-cols-[140px_1fr] gap-2 items-start">
+                    <span className="text-neutral-500 font-medium">{h.days}:</span>
+                    <span className="font-bold text-amber-600">{h.hours}</span>
                   </div>
                 ))}
               </div>
@@ -93,10 +93,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking, onOpe
 
           {/* Col 3: Quick Navigation */}
           <div className="space-y-4">
-            <h4 className="font-serif font-black text-lg text-amber-100 tracking-wide">
+            <h4 className="font-serif font-black text-lg text-neutral-900 tracking-wide">
               Quick Links
             </h4>
-            <ul className="space-y-2 text-xs text-stone-400">
+            <ul className="space-y-2 text-xs text-neutral-500">
               <li>
                 <button
                   onClick={() => onNavigate('menu')}
@@ -143,10 +143,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking, onOpe
 
           {/* Col 4: VIP Newsletter & Hotline */}
           <div className="space-y-4">
-            <h4 className="font-serif font-black text-lg text-amber-100 tracking-wide">
+            <h4 className="font-serif font-black text-lg text-neutral-900 tracking-wide">
               Joey Zaza's VIP Club
             </h4>
-            <p className="text-xs text-stone-400 leading-relaxed">
+            <p className="text-xs text-neutral-500 leading-relaxed">
               Subscribe for secret menu drops, Perth CBD catering discounts, and special Italian wine night invitations.
             </p>
             
@@ -163,11 +163,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking, onOpe
                   placeholder="Enter your work email..."
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3 py-2 bg-neutral-900 border border-neutral-700 rounded-xl text-xs text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400"
+                  className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-amber-400"
                 />
                 <button
                   type="submit"
-                  className="w-full py-2.5 bg-amber-400 hover:bg-yellow-300 text-neutral-950 font-black text-xs uppercase tracking-wider rounded-xl transition-colors shadow border border-neutral-900"
+                  className="w-full py-2.5 bg-[#FBD914] hover:bg-[#ffe33d] text-neutral-900 font-black text-xs uppercase tracking-wider rounded-xl transition-colors shadow"
                 >
                   Join VIP Club
                 </button>
@@ -177,9 +177,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking, onOpe
             <div className="pt-2">
               <a
                 href={`tel:${STORE_DETAILS.phone.replace(/[^0-9]/g, '')}`}
-                className="inline-flex items-center gap-2 text-xs font-black text-amber-300 hover:text-white"
+                className="inline-flex items-center gap-2 text-xs font-black text-amber-600 hover:text-amber-500"
               >
-                <Phone className="w-4 h-4 text-amber-400" />
+                <Phone className="w-4 h-4 text-amber-500" />
                 <span>Catering Hotline: {STORE_DETAILS.phone}</span>
               </a>
             </div>
@@ -187,7 +187,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking, onOpe
         </div>
 
         {/* Bottom Rights */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 gap-4">
           <p>&copy; {new Date().getFullYear()} Joey Zaza's Famous Italian Kitchen. 45 St Georges Tce, Perth WA.</p>
           <div className="flex items-center gap-4">
             <button onClick={() => onNavigate('faqs')} className="hover:underline">Privacy Policy</button>

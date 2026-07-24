@@ -19,7 +19,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({ onSelectCategory, ac
       id: 'hot-paninis',
       title: 'Schiacciata Subs',
       subText: 'Hot Tuscan Flatbreads',
-      image: 'https://images.unsplash.com/photo-1621800043295-a733fe51728c?auto=format&fit=crop&q=80&w=400',
+      image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400',
     },
     {
       id: 'pasta-hot',

@@ -7,7 +7,7 @@ export const INITIAL_MENU_ITEMS: MenuItem[] = [
     name: "The Famous Godfather Conti",
     italianName: "Il Padrino Conti Roll",
     category: 'conti-rolls',
-    description: "Perth's premier continental roll. Triple layer mortadella, sopressa salami, prosciuttino, pickled eggplant, provolone cheese, & Sicilian olive tapenade on crusty Italian roll.",
+    description: "Perth's premier continental roll. Triple layer mortadella, sopressa salami, prosciuttino, pickled eggplant, provolone cheese, & Sicilian olive tapenade on a crusty Italian roll.",
     price: 16.50,
     image: "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&q=80&w=800",
     dietary: ['signature', 'staff-pick'],
@@ -30,7 +30,7 @@ export const INITIAL_MENU_ITEMS: MenuItem[] = [
     name: "Joey's Spicy Sopressa & Stracciatella",
     italianName: "La Diavola Piccante",
     category: 'conti-rolls',
-    description: "Hot calabrese sopressa salami, creamy whipped stracciatella cheese, hot honey glaze, & fresh wild rocket on stone-baked schiacciata.",
+    description: "Hot calabrese sopressa salami, creamy whipped stracciatella cheese, hot honey glaze, & fresh wild rocket on a stone-baked schiacciata.",
     price: 17.00,
     image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=800",
     dietary: ['spicy', 'signature'],
@@ -90,7 +90,7 @@ export const INITIAL_MENU_ITEMS: MenuItem[] = [
     name: "Nonna's Famous Meatball Sub",
     italianName: "Polpette della Nonna Toastato",
     category: 'hot-paninis',
-    description: "Slow-braised pork & beef meatballs in rich 8-hour San Marzano sugo, melted smoked scamorza cheese, & fresh basil on toasted Italian roll.",
+    description: "Slow-braised pork & beef meatballs in a rich 8-hour San Marzano sugo, melted smoked scamorza cheese, & fresh basil on a toasted Italian roll.",
     price: 17.50,
     image: "https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&q=80&w=800",
     dietary: ['signature', 'staff-pick'],
@@ -105,7 +105,7 @@ export const INITIAL_MENU_ITEMS: MenuItem[] = [
     category: 'hot-paninis',
     description: "Crispy herb-crusted chicken schnitzel, melted provolone, creamy Calabrian chili mayo, baby wild arugula, & shaved parmesan.",
     price: 17.00,
-    image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=800",
     dietary: ['signature', 'staff-pick'],
     popular: true,
     calories: "810 kcal",
@@ -157,7 +157,7 @@ export const INITIAL_MENU_ITEMS: MenuItem[] = [
     name: "Sicilian Chopped Burrata Salad",
     italianName: "Insalata Siciliana con Burrata",
     category: 'salads',
-    description: "Whole fresh 125g WA Burrata over wild rocket, marinated chickpeas, cherry tomatoes, kalamata olives, fennel slices, and lemon oregano vinaigrette.",
+    description: "Whole fresh 125g WA Burrata over wild rocket, marinated chickpeas, cherry tomatoes, kalamata olives, fennel slices, and a lemon oregano vinaigrette.",
     price: 18.50,
     image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=800",
     dietary: ['vegetarian', 'gluten-free'],
@@ -172,7 +172,7 @@ export const INITIAL_MENU_ITEMS: MenuItem[] = [
     name: "Hand-Filled Sicilian Ricotta Cannoli",
     italianName: "Cannolo Siciliano della Casa",
     category: 'sweets-coffee',
-    description: "Crispy fried wine pastry shell filled fresh to order with sweet sheep's milk ricotta, dark chocolate chips, & crushed pistachio dust.",
+    description: "A crispy fried wine pastry shell filled fresh to order with sweet sheep's milk ricotta, dark chocolate chips, & crushed pistachio dust.",
     price: 5.50,
     image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=800",
     dietary: ['signature', 'staff-pick'],
@@ -196,7 +196,7 @@ export const INITIAL_MENU_ITEMS: MenuItem[] = [
     name: "Joey Zaza Custom Espresso Roast Coffee",
     italianName: "Caffè Espresso Artigianale",
     category: 'sweets-coffee',
-    description: "Single origin specialty roast roasted right here in WA. Chocolate notes, velvety crema. Available as Flat White, Cappuccino, Latte, Long Black.",
+    description: "Single-origin specialty coffee roasted right here in WA. It features chocolate notes and a velvety crema. Available as a Flat White, Cappuccino, Latte, or Long Black.",
     price: 4.80,
     image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=800",
     dietary: ['signature', 'staff-pick'],
@@ -300,17 +300,17 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: "Discover how post-war Italian immigrants brought the iconic Conti Roll to Western Australia and how Nonna Zaza's recipe perfected it.",
     content: `When Italian migrants arrived in Western Australia in the mid-20th century, they brought with them a deep passion for cured meats, aged cheeses, and rustic bread baking. The 'Conti Roll' became Perth's legendary sandwich staple.
 
-At Joey Zaza's on 45 St Georges Terrace, we honor this heritage by importing authentic Italian cured meats—from prosciutto di Parma to mortadella with pistachio—while baking our crusty rolls fresh every morning right here in Perth.
+At Joey Zaza's on 45 St Georges Terrace, we honor this heritage by importing authentic Italian cured meats, from prosciutto di Parma to mortadella with pistachio, while baking our crusty rolls fresh every morning right here in Perth.
 
 Key Secrets to the Perfect Conti Roll:
-1. Bread Texture: Crispy crust with a airy crumb that holds olive oil without becoming soggy.
-2. The Meat Stack: Thinly shaved prosciutto, sopressa, and prosciuttino laid with precision.
-3. The Pickled Acid: House-made Sicilian pickled eggplant and giardiniera to balance the rich fats.
-4. Olive Tapenade: A vibrant olive blend pounded with extra virgin WA olive oil.`,
+Bread Texture: Crispy crust with an airy crumb that holds olive oil without becoming soggy.
+The Meat Stack: Thinly shaved prosciutto, sopressa, and prosciuttino laid with precision.
+The Pickled Acid: House-made Sicilian pickled eggplant and giardiniera to balance the rich fats.
+Olive Tapenade: A vibrant olive blend pounded with extra virgin WA olive oil.`,
     category: "Food & Culture",
     author: "Joey Zaza",
     authorRole: "Founder & Head Chef",
-    authorImage: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&q=80&w=200",
+    authorImage: "https://images.unsplash.com/photo-1581349485608-9469926a8e5e?auto=format&fit=crop&q=80&w=200",
     publishedDate: "July 12, 2026",
     readTime: "4 min read",
     image: "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&q=80&w=800",
@@ -324,10 +324,10 @@ Key Secrets to the Perfect Conti Roll:
     content: `Planning office catering in Perth CBD comes with unique challenges: strict dietary requirements, tight meeting schedules, and high client expectations.
 
 Here are 5 tips from Joey Zaza's catering team:
-- Calculate 1.5 to 2 roll halves per guest for lunch meetings.
-- Always include at least 20% Gluten-Free & Vegetarian options.
-- Choose bite-sized pre-cut platters to avoid messy hand-eating during presentations.
-- Order morning coffee & cannoli boxes for earlier 10:00 AM workshops.`,
+Calculate 1.5 to 2 roll halves per guest for lunch meetings.
+Always include at least 20% Gluten-Free & Vegetarian options.
+Choose bite-sized pre-cut platters to avoid messy hand-eating during presentations.
+Order morning coffee & cannoli boxes for earlier 10:00 AM workshops.`,
     category: "Catering Guide",
     author: "Maria Zaza",
     authorRole: "Catering Director",

@@ -74,7 +74,7 @@ function MainAppContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-stone-900 font-sans">
+    <div className="min-h-screen flex flex-col bg-white text-neutral-900 font-sans">
       
       {/* Header */}
       <Header

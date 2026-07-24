@@ -40,16 +40,16 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onAddRe
   };
 
   return (
-    <section className="py-16 sm:py-24 bg-[#FAF7F2] font-sans border-t border-stone-200">
+    <section className="py-16 sm:py-24 bg-white font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <span className="text-xs font-black uppercase tracking-widest text-neutral-950 bg-amber-400 px-3.5 py-1 rounded-full border border-neutral-900 shadow-xs">
+            <span className="text-xs font-black uppercase tracking-widest text-neutral-900 bg-[#FBD914] px-3.5 py-1 rounded-full shadow-xs">
               GOOGLE 4.9 ★ VERIFIED REVIEWS
             </span>
-            <h2 className="font-serif font-black text-3xl sm:text-5xl text-stone-900 mt-3 tracking-tight">
+            <h2 className="font-serif font-black text-3xl sm:text-5xl text-neutral-900 mt-3 tracking-tight">
               Loved by Perth CBD
             </h2>
             <p className="text-stone-700 font-medium text-sm mt-2 max-w-xl">
@@ -62,9 +62,9 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onAddRe
             whileTap={{ scale: 0.95 }}
             onClick={() => setModalOpen(true)}
             type="button"
-            className="px-5 py-3 bg-amber-400 hover:bg-yellow-300 text-neutral-950 font-black text-xs uppercase tracking-wider rounded-xl transition-colors shadow flex items-center gap-2 cursor-pointer border border-neutral-900 self-start md:self-auto"
+            className="px-5 py-3 bg-[#FBD914] hover:bg-[#ffe33d] text-neutral-900 font-black text-xs uppercase tracking-wider rounded-xl transition-colors shadow flex items-center gap-2 cursor-pointer self-start md:self-auto"
           >
-            <Plus className="w-4 h-4 text-neutral-950" />
+            <Plus className="w-4 h-4 text-neutral-900" />
             <span>Leave a Google Review</span>
           </motion.button>
         </div>
@@ -79,7 +79,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onAddRe
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.4 }}
               whileHover={{ y: -4 }}
-              className="bg-white p-6 rounded-3xl border border-stone-200 shadow-sm flex flex-col justify-between space-y-4"
+              className="bg-white p-6 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-[0_12px_40px_rgb(0,0,0,0.12)] transition-all duration-300 flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
                 
@@ -123,7 +123,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onAddRe
                     {rev.author}
                   </h4>
                   <p className="text-[10px] text-stone-500 font-medium">
-                    {rev.role} • {rev.date}
+                    {rev.role}  {rev.date}
                   </p>
                 </div>
               </div>
@@ -145,10 +145,10 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onAddRe
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
-                className="w-full max-w-md bg-[#FAF7F2] dark:bg-[#161412] text-stone-900 dark:text-stone-100 p-6 rounded-3xl shadow-2xl border border-amber-400/40 space-y-4 relative"
+                className="w-full max-w-md bg-white text-neutral-900 p-6 rounded-3xl shadow-2xl space-y-4 relative"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="font-serif font-black text-2xl text-stone-900 dark:text-amber-400">
+                  <h3 className="font-serif font-black text-2xl text-neutral-900">
                     Leave Joey Zaza's a Review
                   </h3>
                   <button
@@ -227,7 +227,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, onAddRe
                     </button>
                     <button
                       type="submit"
-                      className="w-2/3 py-2.5 bg-amber-400 hover:bg-yellow-300 text-neutral-950 font-black rounded-xl shadow border border-neutral-900"
+                      className="w-2/3 py-2.5 bg-[#FBD914] hover:bg-[#ffe33d] text-neutral-900 font-black rounded-xl shadow"
                     >
                       Post Google Review
                     </button>

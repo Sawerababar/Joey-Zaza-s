@@ -75,8 +75,8 @@ export const Header: React.FC<HeaderProps> = ({
       <div
         className={`transition-all duration-500 ${
           isScrolled
-            ? 'bg-neutral-950/85 backdrop-blur-xl shadow-2xl border-b border-white/10 py-3 text-white'
-            : 'bg-neutral-950 border-b border-white/5 py-5 text-white'
+            ? 'bg-white/95 backdrop-blur-xl shadow-lg border-b border-gray-100 py-3 text-neutral-900'
+            : 'bg-white border-b border-gray-100 py-5 text-neutral-900'
         }`}
       >
         <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -87,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="cursor-pointer focus:outline-none text-left transform hover:scale-105 transition-transform duration-300"
             id="brand-logo-btn"
           >
-            <Logo size="md" variant="dark-bg" />
+            <Logo size="md" variant="inline" />
           </button>
 
           {/* Desktop Navigation Links */}
@@ -102,8 +102,8 @@ export const Header: React.FC<HeaderProps> = ({
                   id={`nav-link-${link.id}`}
                   className={`px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-[0.15em] transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? 'bg-amber-400/15 text-amber-400'
-                      : 'text-stone-400 hover:text-white hover:bg-white/5'
+                      ? 'bg-amber-400/20 text-neutral-900'
+                      : 'text-neutral-500 hover:text-neutral-900 hover:bg-gray-50'
                   }`}
                 >
                   {link.label}
@@ -123,7 +123,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               id="cms-admin-btn"
               title="Open Admin CMS Portal"
-              className="hidden sm:flex items-center justify-center p-2 rounded-full text-stone-300 hover:bg-neutral-800 hover:text-amber-300 transition-colors"
+              className="hidden sm:flex items-center justify-center p-2 rounded-full text-neutral-400 hover:bg-gray-100 hover:text-neutral-900 transition-colors"
             >
               <Settings className="w-4 h-4" />
             </motion.button>
@@ -135,7 +135,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onOpenBooking}
               type="button"
               id="header-book-table-btn"
-              className="hidden sm:inline-flex justify-center items-center gap-2 px-5 py-2 min-w-[130px] text-[11px] font-black uppercase tracking-widest rounded-full bg-transparent border-[1.5px] border-amber-400/70 text-amber-400 hover:bg-amber-400/10 transition-all duration-300 cursor-pointer"
+              className="hidden sm:inline-flex justify-center items-center gap-2 px-5 py-2 min-w-[130px] text-[11px] font-black uppercase tracking-widest rounded-full bg-transparent border-[1.5px] border-neutral-200 text-neutral-600 hover:border-amber-400 hover:text-neutral-900 hover:bg-amber-400/10 transition-all duration-300 cursor-pointer"
             >
               <Calendar className="w-3.5 h-3.5" />
               <span>Book Table</span>
@@ -166,7 +166,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               id="mobile-menu-toggle-btn"
               aria-label="Toggle Mobile Menu"
-              className="lg:hidden p-2 text-stone-100 hover:bg-neutral-800 rounded-xl cursor-pointer"
+              className="lg:hidden p-2 text-neutral-600 hover:bg-gray-100 rounded-xl cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
             </button>
