@@ -1,0 +1,6 @@
+{
+  "name": "Joey Zaza's Famous Italian Kitchen",
+  "description": "Modern, premium, responsive website for Joey Zaza's Famous Italian Sandwich Bar, Coffee & Catering in Perth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
